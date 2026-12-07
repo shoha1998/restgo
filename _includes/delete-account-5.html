@@ -1,0 +1,30 @@
+{% raw %}  $('typed').oninput = () => { $('delete').disabled = $('typed').value.trim().toUpperCase() !== 'OCHIRISH'; };
+  $('signout').onclick = async () => { await db.auth.signOut(); status(''); show(null); };
+  $('delete').onclick = async () => {
+    $('delete').disabled = true;
+    status('O‘chirilmoqda… / Удаление… / Deleting…');
+    try {
+      for (const b of owned) {
+        await removeMedia(b.id);
+        const { error } = await db.rpc('close_my_business', { p_business: b.id });
+        if (error) throw error;
+      }
+      const { error } = await db.rpc('delete_my_account');
+      if (error) throw error;
+      await db.auth.signOut();
+      $('confirm').hidden = true; $('signin').hidden = true;
+      status('Hisob o‘chirildi. / Аккаунт удалён. / Your account has been deleted.');
+    } catch (e) {
+      status(msg(e), true);
+      $('delete').disabled = false;
+    }
+  };
+
+  db.auth.getSession().then(({ data }) => show(data.session));
+  db.auth.onAuthStateChange((_e, session) => { if (session) show(session); });
+})();
+</script>
+</body>
+</html>
+
+{% endraw %}
