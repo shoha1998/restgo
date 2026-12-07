@@ -1,0 +1,27 @@
+{% raw %}      <b>Остаётся анонимно:</b> прошлые брони без имени и телефона.</li>
+    <li><b>Deleted:</b> name, phone, email, password, notes, follows, notification tokens, workplace memberships.
+      <b>Kept anonymised:</b> past bookings without name, phone or comment.</li>
+  </ul>
+  <p class="note">Kira olmasangiz / Нет доступа / Cannot sign in: <a href="mailto:shohaaa1998@gmail.com?subject=Delete%20account">shohaaa1998@gmail.com</a>
+    — hisob emailidan yozing, so‘rov 30 kun ichida bajariladi / ответ в течение 30 дней / completed within 30 days.</p>
+</main>
+<script>
+(() => {
+  const SUPABASE_URL = 'https://mbkluxhfvjezupkdyljh.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_hlco_uwOg6G4I9Xrer_zeA_lBhPWbJa'; // public anon key; every action is checked by RLS / SQL functions
+  const BUCKETS = ['business-media', 'restgo-stories'];
+  const $ = (id) => document.getElementById(id);
+  const status = (t, bad) => { $('status').textContent = t; $('status').className = bad ? 'bad' : ''; };
+  const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, detectSessionInUrl: true, flowType: 'pkce' } });
+  let owned = [];
+
+  const msg = (e) => {
+    const m = String(e?.message || e || '');
+    if (/invalid login/i.test(m)) return 'Email yoki parol noto‘g‘ri / Неверный email или пароль / Wrong email or password';
+    if (/has_payment_records/.test(m)) return 'Biznes bo‘yicha to‘lov yozuvlari bor — qo‘llab-quvvatlashga yozing / Contact support';
+    if (/fetch|network/i.test(m)) return 'Internet aloqasi yo‘q / Нет сети / No connection';
+    return 'Xatolik / Ошибка / Error: ' + m;
+  };
+
+  async function show(session) {
+{% endraw %}
