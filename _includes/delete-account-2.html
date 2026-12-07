@@ -1,0 +1,30 @@
+{% raw %}      <button class="btn" type="submit">Kirish / Войти / Sign in</button>
+    </form>
+  </section>
+
+  <!-- Step 2: confirm -->
+  <section id="confirm" hidden>
+    <h2>2. Tasdiqlash / Подтверждение / Confirm</h2>
+    <p>Hisob / Аккаунт / Account: <b id="who"></b></p>
+    <div id="owned" hidden class="warn">
+      <p><b>Sizning bizneslaringiz ham butunlay yopiladi</b> (sahifa, menyu, rasmlar, xodimlar, bandlovlar);
+        kelgusi bandlovi bor mijozlarga xabar boradi. / Ваши заведения тоже будут закрыты и удалены. /
+        Your businesses will be closed and deleted too:</p>
+      <ul id="ownedList"></ul>
+    </div>
+    <p>Tasdiqlash uchun <code>OCHIRISH</code> deb yozing / Введите <code>OCHIRISH</code> / Type <code>OCHIRISH</code>:</p>
+    <input id="typed" autocomplete="off">
+    <button id="delete" class="btn danger" disabled>Hisobni butunlay o‘chirish / Удалить навсегда / Delete permanently</button>
+    <button id="signout" class="link">Chiqish / Выйти / Sign out</button>
+  </section>
+
+  <p id="status" role="status"></p>
+
+  <h2>Nima o‘chiriladi / Что удаляется / What is deleted</h2>
+  <ul>
+    <li><b>O‘chiriladi:</b> ism, telefon, email, parol, eslatmalar, checklistlar, kuzatilgan bizneslar, saqlangan tadbirlar,
+      bildirishnoma tokenlari, xodim a’zoliklari. Faol bandlovlar bekor qilinadi va biznes xabardor qilinadi.</li>
+    <li><b>Qoladi (anonim):</b> o‘tgan bandlovlar biznes hisobi uchun ism, telefon va izohsiz saqlanadi; xavfsizlik
+      jurnalida faqat “hisob o‘chirildi” yozuvi qoladi.</li>
+    <li><b>Удаляется:</b> имя, телефон, email, пароль, заметки, подписки, токены уведомлений, членство в командах.
+{% endraw %}
