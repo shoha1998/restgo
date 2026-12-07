@@ -1,0 +1,13 @@
+{% raw %}<p><b>Yig‘maymiz:</b> bank kartasi, to‘lov ma’lumotlari, pasport, fon rejimidagi joylashuv, kontaktlar ro‘yxati, biometrik (yuzni tanish, barmoq izi) va genetik ma’lumotlar. RestGo to‘lovlarni qabul qilmaydi va komissiya olmaydi — to‘lov mijoz va biznes o‘rtasida bevosita amalga oshadi. SMS yuborilmaydi.</p>
+<h2>2. Ma’lumot qayerda saqlanadi</h2>
+<ul>
+<li>Server ma’lumotlar bazasi, fayllar va kirish tizimi: Supabase (PostgreSQL), hudud <b>Yevropa Ittifoqi — Irlandiya (eu-west-1)</b>.</li>
+<li>Bildirishnomalar: Google Firebase Cloud Messaging (Google LLC).</li>
+<li>Telegram orqali kirish: Telegram Bot API (Telegram Messenger). Bot faqat siz bosgan tugma orqali yuborgan o‘z raqamingizni oladi; SMS yuborilmaydi.</li>
+<li>Stories media: yopiq obyekt xotirasi (<code>restgo-stories</code>, vaqtinchalik imzolangan havolalar), 24 soatdan keyin o‘chiriladi.</li>
+<li>Ro‘yxatdan o‘tishda roziligingiz so‘raladi (ma’lumotlar Irlandiyada saqlanishi haqida).</li>
+<li>⚠️ Lokalizatsiya: 2026-yil 27-martdan (ZRU-1125, ikkilamchi manbalarga ko‘ra) faqat biometrik, genetik va telekom foydalanuvchilari ma’lumotlari O‘zbekistonda saqlanishi shart; RestGo bunday ma’lumot yig‘maydi. Boshqa ma’lumotlar adekvat himoyali davlatlarda (415-son qaror ro‘yxati, Yevropa Ittifoqi davlatlari kiritilgan ro‘yxatida Irlandiya bor — 2026-12-07 da lex.uz’dagi rasmiy matn o‘qildi) saqlanishi mumkin. Tijoriy bulut provayderiga bu qoidaning qo‘llanishi yurist tomonidan tasdiqlanishi kerak.</li>
+<li>Ma’lumot sizib chiqsa: vakolatli organga 24 soat ichida xabar, 72 soat ichida tafsilotlar.</li>
+</ul>
+<h2>3. Kimga beriladi</h2>
+{% endraw %}
