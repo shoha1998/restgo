@@ -1,0 +1,32 @@
+{% raw %}<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RestGo — hisobni o‘chirish / удаление аккаунта / delete account</title>
+<link rel="stylesheet" href="style.css">
+<!-- Pinned supabase-js build; the page talks only to RestGo's own Supabase project. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+<main><p class="warn"><b>QORALAMA / DRAFT</b> — yurist tasdiqlamagan.</p>
+  <p class="brand"><a href="index.html">Rest<span>Go</span></a></p>
+  <h1>Hisobni o‘chirish</h1>
+  <p class="muted">Удаление аккаунта · Delete your account — ilova: RestGo (<code>uz.restgo.app</code>)</p>
+
+  <section class="note">
+    <p><b>Ilovada:</b> Profil → Hisobni o‘chirish. <b>Bu sahifada:</b> hisobingizga kiring va o‘chirishni tasdiqlang —
+      hisob darhol o‘chiriladi.</p>
+    <p><b>В приложении:</b> Профиль → Удалить аккаунт. <b>Здесь:</b> войдите и подтвердите — аккаунт удаляется сразу.</p>
+    <p><b>In the app:</b> Profile → Delete account. <b>Here:</b> sign in and confirm — the account is deleted immediately.</p>
+  </section>
+
+  <!-- Step 1: sign in -->
+  <section id="signin">
+    <h2>1. Kirish / Вход / Sign in</h2>
+    <button id="google" class="btn">Google orqali kirish / Войти через Google / Sign in with Google</button>
+    <form id="emailForm">
+      <label>Email <input id="email" type="email" autocomplete="username" required></label>
+      <label>Parol / Пароль / Password <input id="password" type="password" autocomplete="current-password" required></label>
+{% endraw %}
