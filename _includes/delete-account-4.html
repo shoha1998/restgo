@@ -1,0 +1,35 @@
+{% raw %}    if (!session) { $('signin').hidden = false; $('confirm').hidden = true; return; }
+    $('signin').hidden = true; $('confirm').hidden = false;
+    $('who').textContent = session.user.email || session.user.id;
+    const { data, error } = await db.from('businesses').select('id,name,status').eq('owner_id', session.user.id).neq('status', 'rejected');
+    if (error) { status(msg(error), true); return; }
+    owned = data || [];
+    $('owned').hidden = owned.length === 0;
+    $('ownedList').replaceChildren(...owned.map((b) => { const li = document.createElement('li'); li.textContent = b.name; return li; }));
+  }
+
+  // Best effort, like the app: remove the business folder in both buckets before closing it.
+  async function removeMedia(businessId) {
+    for (const bucket of BUCKETS) {
+      for (let i = 0; i < 50; i++) {
+        const { data } = await db.storage.from(bucket).list(businessId, { limit: 100 });
+        if (!data || data.length === 0) break;
+        const { error } = await db.storage.from(bucket).remove(data.map((o) => `${businessId}/${o.name}`));
+        if (error) break;
+      }
+    }
+  }
+
+  $('google').onclick = async () => {
+    const { error } = await db.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.href.split('#')[0].split('?')[0] } });
+    if (error) status(msg(error), true);
+  };
+  $('emailForm').onsubmit = async (ev) => {
+    ev.preventDefault();
+    status('…');
+    const { data, error } = await db.auth.signInWithPassword({ email: $('email').value.trim(), password: $('password').value });
+    $('password').value = '';
+    if (error) return status(msg(error), true);
+    status(''); show(data.session);
+  };
+{% endraw %}
